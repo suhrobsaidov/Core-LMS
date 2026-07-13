@@ -183,6 +183,7 @@ class TeacherProfileResource extends Resource
         return [
             'index' => Pages\ListTeacherProfiles::route('/'),
             'create' => Pages\CreateTeacherProfile::route('/create'),
+            'view' => Pages\ViewTeacherProfile::route('/{record}'),
             'edit' => Pages\EditTeacherProfile::route('/{record}/edit'),
         ];
     }

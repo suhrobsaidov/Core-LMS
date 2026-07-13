@@ -42,28 +42,14 @@ class TeacherProfileFactory extends Factory
             'salary' => fake()->randomFloat(2, 500, 5000),
             'address' => fake()->address(),
             'notes' => fake()->sentence(),
-            'status' => 'active',
+            'status' => true,
         ];
     }
 
     public function inactive(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => 'inactive',
-        ]);
-    }
-
-    public function onLeave(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => 'on_leave',
-        ]);
-    }
-
-    public function resigned(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => 'resigned',
+            'status' => false,
         ]);
     }
 }

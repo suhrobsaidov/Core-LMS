@@ -11,6 +11,6 @@ class TeacherProfileSeeder extends Seeder
 {
     public function run(): void
     {
-        TeacherProfile::factory(20)->create();
+        TeacherProfile::factory()->create();
     }
 }

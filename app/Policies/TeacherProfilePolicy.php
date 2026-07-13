@@ -20,7 +20,7 @@ class TeacherProfilePolicy
 
     public function viewAny(User $user): bool
     {
-        return false;
+        return $user->hasRole('teacher') || $user->hasRole('super_admin') || $user->hasRole('admin');
     }
 
     public function view(User $user, TeacherProfile $teacherProfile): bool
