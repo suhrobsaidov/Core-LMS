@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
             CourseSeeder::class,
             LevelSeeder::class,
             GroupSeeder::class,
+            QuestionCategorySeeder::class,
+            QuestionSeeder::class,
         ]);
     }
 }
