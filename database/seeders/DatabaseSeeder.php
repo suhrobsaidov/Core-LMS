@@ -6,6 +6,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
+require_once __DIR__ . '/LessonSeeder.php';
+
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -20,6 +22,7 @@ class DatabaseSeeder extends Seeder
             QuestionCategorySeeder::class,
             QuestionSeeder::class,
             ExamSeeder::class,
+            LessonSeeder::class,
         ]);
     }
 }

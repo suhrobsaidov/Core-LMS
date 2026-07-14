@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\Attendance;
 use App\Models\Course;
 use App\Models\Exam;
 use App\Models\ExamSection;
 use App\Models\Level;
+use App\Models\Lesson;
 use App\Models\Question;
 use App\Models\QuestionCategory;
 use App\Models\QuestionOption;
 use App\Models\TeacherProfile;
+use App\Policies\AttendancePolicy;
 use App\Policies\CoursePolicy;
 use App\Policies\ExamPolicy;
 use App\Policies\ExamSectionPolicy;
+use App\Policies\LessonPolicy;
 use App\Policies\LevelPolicy;
 use App\Policies\QuestionCategoryPolicy;
 use App\Policies\QuestionOptionPolicy;
@@ -47,5 +51,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(QuestionOption::class, QuestionOptionPolicy::class);
         Gate::policy(Exam::class, ExamPolicy::class);
         Gate::policy(ExamSection::class, ExamSectionPolicy::class);
+        Gate::policy(Lesson::class, LessonPolicy::class);
+        Gate::policy(Attendance::class, AttendancePolicy::class);
     }
 }
